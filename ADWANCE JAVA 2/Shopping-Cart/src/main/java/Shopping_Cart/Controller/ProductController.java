@@ -43,4 +43,11 @@ public class ProductController {
 	public String deleteProduct(@PathVariable int id) {
 		return productService.deleteProduct(id); 
 	}
+	
+
+	@GetMapping("/api/products/{id}")
+	public Product getProductById(@PathVariable int id) {
+		return productService.getProductById(id);
+	}
+
 }

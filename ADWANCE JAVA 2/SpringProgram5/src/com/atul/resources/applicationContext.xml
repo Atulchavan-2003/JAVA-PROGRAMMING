@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean class="com.atul.beans.Address" id = "addrId">
+			<constructor-arg  value ="101"/>
+			<constructor-arg  value ="Chalisgaon"/>
+			<constructor-arg  value ="424101"/>
+	</bean>
+      
+     <bean class="com.atul.beans.Student" id="stdId">
+     		<constructor-arg  value ="01"/>
+     		<constructor-arg  value ="Atul"/>
+     		<constructor-arg  ref ="addrId"/>
+     </bean>
+      
+  
+</beans>

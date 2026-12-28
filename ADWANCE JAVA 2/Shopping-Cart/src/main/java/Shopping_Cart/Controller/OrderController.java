@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import Shopping_Cart.dto.OrderDetailsDTO;
+import Shopping_Cart.dto.UserOrderDTO;
 import Shopping_Cart.entity.Order;
 import Shopping_Cart.service.OrderService;
 
@@ -53,4 +55,33 @@ public class OrderController {
 		    return orderService.placeOrder(cartId);
 		}
 		
+		@GetMapping("/api/orders/{orderId}/details")
+		public Order getOrderDetails(@PathVariable int orderId) {
+		    return orderService.getOrderDetails(orderId);
+		}
+		
+		@GetMapping("/api/orders/{orderId}/full-details")
+		public OrderDetailsDTO getOrderDetailsWithItems(
+		        @PathVariable int orderId) {
+
+		    return orderService.getOrderDetailsWithItems(orderId);
+		}
+
+		@GetMapping("/api/orders/user/{userId}")
+		public List<Order> getOrdersByUserId(@PathVariable int userId) {
+			return orderService.getOrdersByUserId(userId);
+		}
+
+
+		@GetMapping("/api/orders/user/{userId}/history")
+		public List<UserOrderDTO> getUserOrderHistory(
+				@PathVariable int userId) {
+			return orderService.getUserOrderHistory(userId);
+		}
+
+		@PutMapping("/api/orders/{orderId}/cancel")
+		public Order cancelOrder(@PathVariable int orderId) {
+			return orderService.cancelOrder(orderId);
+		}
+
 }

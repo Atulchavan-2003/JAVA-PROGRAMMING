@@ -38,6 +38,10 @@ public class ProductService {
 	    productRepository.deleteById(id);
 	    return " product delete successfully";
 	 }
-	 
+
+	 public Product getProductById(int id) {
+		 return productRepository.findById(id).orElse(null);
+	 }
+
  	 
 }

@@ -9,12 +9,12 @@ public class NonRepeated {
 			   
 				boolean flag = false;
 			
-				for (int j = i+1; j < str.length(); j++) {
+				for (int j = 0; j < str.length(); j++) {
 					 
-					  if(str.charAt(i)==str.charAt(j)) {
+					  if(i!=j && str.charAt(i)==str.charAt(j)) {
 						  	flag = true;
 						  	break;
-					  }	  
+					  }	   
 				}
 				
 				if(!flag) {

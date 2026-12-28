@@ -138,7 +138,23 @@ public class Practice {
     	
     	
     }
-     
+    
+    void nonRepeat() {
+    	    String str = "swiss";
+    	    
+    	    for(int i = 0;i<str.length();i++) {
+    	    		int count = 0;
+    	    		for(int j = 0;j<str.length();j++) {
+    	    			if(str.charAt(i) == str.charAt(j)) {
+    	    				count++;
+    	    			}
+    	    		}
+    	    		if(count == 1) {
+    	    			System.out.println("first non repeat number "+ str.charAt(i));
+    	    			break;
+    	    		}
+    	    }
+    }
 	public static void main(String[] args) {
 	    
 		System.out.println("hello world");
@@ -146,8 +162,9 @@ public class Practice {
 		Practice p = new Practice();
 		
 		int[] arr = {5,4,9,10,2,4,3};
+		p.nonRepeat();
 		
-		p.arithmatic(15, 2556);
+		//p.arithmatic(15, 2556);
 		
 //		p.findSecondMax(arr);
 //		p.findDuplicate(arr);	
@@ -166,6 +183,9 @@ public class Practice {
 		
 
 	}
+	
+	
+	
 
 	
 

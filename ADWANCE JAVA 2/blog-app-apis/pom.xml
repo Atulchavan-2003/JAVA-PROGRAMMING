@@ -63,6 +63,19 @@
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<dependency>
+			<groupId>com.smartprogramming</groupId>
+			<artifactId>HibernateCrudOperations</artifactId>
+			<version>1.0</version>
+		</dependency>
+		
+		
+	<dependency>
+   		 <groupId>org.projectlombok</groupId>
+   		 <artifactId>lombok</artifactId>
+   		 <optional>true</optional>
+	</dependency>
+
 	</dependencies>
 
 	<build>

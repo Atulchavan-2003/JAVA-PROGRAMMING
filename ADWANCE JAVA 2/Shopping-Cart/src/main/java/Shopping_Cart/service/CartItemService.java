@@ -58,34 +58,45 @@ public class CartItemService {
     	    return cartItemRepository.save(cartItem);
     	}
      
+
      public CartItem addProductToCart(int cartId, int productId, int quantity) {
 
-    	    CartItem existingItem =
-    	    		cartItemRepository.findByCart_IdAndProduct_Id(cartId, productId);
+    	 	if (quantity <= 0) {
+    	 		throw new RuntimeException("Quantity must be greater than zero");
+    	 	}
 
-    	    if (existingItem != null) {
-    	        existingItem.setQuantity(existingItem.getQuantity() + quantity);
-    	        return cartItemRepository.save(existingItem);
-    	    }
+    	 	Cart cart = cartRepository.findById(cartId)
+    			 	.orElseThrow(() -> new RuntimeException("Cart not found"));
 
-    	    Cart cart = cartRepository.findById(cartId)
-    	            .orElseThrow(() -> new RuntimeException("Cart not found"));
+    	 	Product product = productRepository.findById(productId)
+    	 			.orElseThrow(() -> new RuntimeException("Product not found"));
 
-    	    Product product = productRepository.findById(productId)
-    	            .orElseThrow(() -> new RuntimeException("Product not found"));
-    	   
-    	    if (quantity > product.getStock()) {
-    	        throw new RuntimeException("Not enough stock");
-    	    }
-    	    
-    	    CartItem cartItem = new CartItem();
+    	 	CartItem existingItem =
+    	 			cartItemRepository.findByCart_IdAndProduct_Id(cartId, productId);
 
-    	    cartItem.setCart(cart);
-    	    cartItem.setProduct(product);
-    	    cartItem.setQuantity(quantity);
+    	 	int totalQuantity = quantity;
 
-    	    return cartItemRepository.save(cartItem);
-    	}
+    	 	if (existingItem != null) {
+    	 		totalQuantity = existingItem.getQuantity() + quantity;
+    	 	}
+
+    	 	if (totalQuantity > product.getStock()) {
+    	 		throw new RuntimeException("Not enough stock");
+    	 	}
+
+    	 	if (existingItem != null) {
+    	 		existingItem.setQuantity(totalQuantity);
+    	 		return cartItemRepository.save(existingItem);
+    	 	}
+
+    	 	CartItem cartItem = new CartItem();
+    	 	cartItem.setCart(cart);
+    	 	cartItem.setProduct(product);
+    	 	cartItem.setQuantity(quantity);
+
+    	 	return cartItemRepository.save(cartItem);
+     }
+
      
      
      public double calculateCartTotal(int cartId) {
